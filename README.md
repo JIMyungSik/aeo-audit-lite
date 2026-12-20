@@ -45,11 +45,11 @@ Actual output from running against `https://sigong-demo.carjms.workers.dev/en/`:
 
 ```text
 AEO & Local SEO Audit — https://sigong-demo.carjms.workers.dev/en/
-Score: 11/13  |  HTTP: 200  |  Lang: en  |  Time: 2.91s
+Score: 13/13  |  HTTP: 200  |  Lang: en  |  Time: 5.11s
 ------------------------------------------------------------------------------
 [PASS] HTTP 200 & Indexable               HTTP 200
-[FAIL] Title Tag (10-70 chars)            82 chars — "Crestline Remodeling & Demolition — Sample Local Contractor Website | Tr..."
-[FAIL] Meta Description (50-160 chars)    239 chars
+[PASS] Title Tag (10-70 chars)            57 chars — "Crestline Remodeling & Demolition | Local Contractor Demo"
+[PASS] Meta Description (50-160 chars)    134 chars
 [PASS] Canonical URL Match                https://sigong-demo.carjms.workers.dev/en/
 [PASS] Single H1 Heading                  1 found — "Crestline Remodeling & Demolition — Fast Ballpark Quotes, Clea..."
 [PASS] Mobile Viewport Meta               width=device-width, initial-scale=1.0
@@ -59,7 +59,7 @@ Score: 11/13  |  HTTP: 200  |  Lang: en  |  Time: 2.91s
 [PASS] XML Sitemap                        HTTP 200, 12 URLs
 [PASS] llms.txt AI Index                  HTTP 200, 3585 chars (https://sigong-demo.carjms.workers.dev/en/llms.txt)
 [PASS] RSS / Atom Feed                    HTTP 200, 5 items (https://sigong-demo.carjms.workers.dev/feed.xml)
-[PASS] Visible Content Depth (>= 800 chars) 12,227 chars (1,818 words)
+[PASS] Visible Content Depth (>= 800 chars) 12,290 chars (1,824 words)
 ------------------------------------------------------------------------------
 AI Crawler Access (https://sigong-demo.carjms.workers.dev/robots.txt -> HTTP 200):
   *               ALLOWED  (Allow: /)
@@ -67,10 +67,6 @@ AI Crawler Access (https://sigong-demo.carjms.workers.dev/robots.txt -> HTTP 200
   OAI-SearchBot   DEFAULT  (Allow: / (via *))
   ClaudeBot       ALLOWED  (Allow: /)
   PerplexityBot   ALLOWED  (Allow: /)
-------------------------------------------------------------------------------
-Priority Fixes:
-  1. [Title Tag (10-70 chars)] Write a unique <title> between 10 and 70 characters.
-  2. [Meta Description (50-160 chars)] Add or trim <meta name="description"> to 50-160 characters.
 ```
 
 ## Signals Checked (13 Total)
