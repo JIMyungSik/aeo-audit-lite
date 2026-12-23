@@ -100,6 +100,14 @@ AI Crawler Access (https://sigong-demo.carjms.workers.dev/robots.txt -> HTTP 200
 - Does not detect WAF-level bot challenges (e.g., Cloudflare Managed Challenge) that occur outside `robots.txt`.
 - Exit code `0` means the audit completed (even if the site failed individual checks); exit code `1` means the target URL could not be reached.
 
+## Pro Kit & Agency Bundle (Optional)
+
+`aeo_audit.py` in this repository is complete for single-URL audits and stays MIT-licensed. If you audit multiple client domains or build static sites for local-service clients, an optional commercial bundle is available on Gumroad:
+
+- **Gumroad:** https://carjams.gumroad.com/l/aeo-audit-pro-kit
+- **Pro Kit ($29):** Concurrent multi-URL `aeo_audit_batch.py`, white-label HTML/PDF client report generator with `summary.csv` and portfolio dashboard, sanitized `$0/mo` Cloudflare Workers static contractor template, and commercial license for up to 3 client deployments.
+- **Agency Bundle ($49):** Everything in Pro Kit, plus outreach templates, scoped `$450/$900` proposal & pricing sheet, 6-slide printable HTML/PDF client deck, and unlimited client deployments for up to 10 team seats.
+
 ## License
 
 MIT
@@ -107,5 +115,3 @@ MIT
 ---
 
 Live static site demo audited above: https://sigong-demo.carjms.workers.dev/en/
-
-Batch multi-site auditing, white-label HTML/PDF reports, and the static local-service site template (Pro Kit) are in active packaging — star or watch the repo for release notes.
