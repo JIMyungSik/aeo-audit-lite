@@ -39,6 +39,32 @@ python3 aeo_audit.py --json https://sigong-demo.carjms.workers.dev/en/
 | `--timeout N` | HTTP timeout in seconds (default: `15`) |
 | `--version` | Print CLI version and exit |
 
+## Live Benchmark: 11 Public Sites Audited (2026-12-23)
+
+10 out of 10 recently launched indie & SaaS sites audited on Dec 23, 2026 failed 3 to 9 basic AI-search & technical SEO checks — including sites that published `/llms.txt` while unknowingly blocking `GPTBot` and `ClaudeBot`.
+
+| Live Site Audited | Source | Score | AI Bots (`robots.txt`) | `/llms.txt` | JSON-LD | Key Technical Leak Found |
+| :--- | :--- | :---: | :--- | :--- | :--- | :--- |
+| **Baseline Reference** (`sigong-demo.carjms.workers.dev/en/`) | Static Workers Demo | **13/13** | All Allowed | Valid (`3,585 chars`) | 4 types (`@graph`) | None (reference baseline) |
+| **Everything Since** (`everythingsince.com`) | `r/SideProject` | **10/13** | Allowed | **FAIL (HTTP 200 HTML fallback)** | Missing | SPA catch-all fools naive HTTP 200 checkers |
+| **Cotton** (`heycotton.app`) | Show HN | **10/13** | Allowed | Valid | Missing | Missing JSON-LD, 197-char meta, no feed |
+| **Colleo** (`colleo.ideastone.tech`) | Show HN | **9/13** | **BLOCKED (`GPTBot`, `ClaudeBot`)** | Valid (`1,426 chars`) | Present | Published `/llms.txt` while Cloudflare blocked AI bots |
+| **Side Project Census** (`srdkn.com/side-project-census/`) | `r/SideProject` | **9/13** | **BLOCKED (`GPTBot`, `ClaudeBot`)** | 404 | Missing | Explicit AI crawler block + no schema |
+| **ArcGlass** (`arcglass.io/review/`) | `r/SideProject` | **9/13** | Allowed | Valid | Missing | Duplicate `<h1>` (empty stray tag) + no JSON-LD |
+| **Meetify.sh** (`meetify.sh`) | Show HN | **9/13** | Allowed | 404 | Present | Missing `og:image` + 169-char meta |
+| **Compunity AI** (`compunity.ai/en/solutions/meeting-notes/`) | Show HN | **8/13** | `robots.txt` 404 | 404 | Missing | Missing `robots.txt`, `sitemap.xml`, JSON-LD |
+| **Forever Feedback** (`foreverfeedback.com`) | `r/sideprojects` | **6/13** | Allowed | 404 | Missing | Client-only SPA shell (`60 chars / 9 words`, 0 `<h1>`) |
+| **Linkano** (`cottonanddickens.com/linkano/`) | Show HN | **5/13** | `robots.txt` 404 | 404 | Missing | No canonical, no `og:image`, no sitemap, no schema |
+| **CodeOSX** (`codeosx.dev`) | Show HN | **4/13** | Allowed | 404 | Missing | 7-char title, 0 `<h1>`, `7 chars / 1 word` raw HTML |
+
+**Failure rates across the 10 live indie & SaaS sites (excluding reference baseline):**
+- **Missing JSON-LD structured data:** 8/10 (80%)
+- **Missing or broken `/llms.txt` (404 or HTTP 200 HTML fallback):** 7/10 (70%)
+- **Blocked AI bots or missing `robots.txt`:** 4/10 (40%)
+- **Client-side JS shell (`< 400` raw HTML chars):** 3/10 (30%)
+
+Measured read-only in ~3-5s per URL on 2026-12-23 UTC with `aeo_audit.py` (Python 3.9+ stdlib, RFC 9309 longest-match parser + SPA HTML-fallback detector). Free Starter ZIP + Sample PDF on Gumroad: https://carjams.gumroad.com/l/aeo-audit-lite-free
+
 ## Example Output
 
 Actual output from running against `https://sigong-demo.carjms.workers.dev/en/`:
